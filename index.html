@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Kalimantan Alam Borneo - Developer Property / Real Estate</title>
+
+  <!-- Memuat Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Memuat Font Inter dari Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Konfigurasi Tailwind kustom bertema biru & putih kab-* -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            kab: {
+              bg: '#F8FAFC',
+              surface: '#FFFFFF',
+              navy: '#0F172A',
+              blue: '#0284C7',
+              blueDark: '#0369A1',
+              blueDeep: '#0C4A6E',
+              blueSoft: '#E0F2FE',
+              muted: '#475569',
+              line: '#E2E8F0',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Interaksi blok pada SVG Siteplan North Residence */
+    .siteplan-lot {
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .siteplan-lot:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+    .siteplan-lot text {
+      pointer-events: none;
+    }
+    .siteplan-lot-active rect {
+      stroke: #0f172a !important;
+      stroke-width: 3.5 !important;
+    }
+
+    /* Slider kustom tema biru */
+    input[type='range'] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+    }
+    input[type='range']::-webkit-slider-runnable-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #bae6fd;
+    }
+    input[type='range']::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      margin-top: -6.5px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(12, 74, 110, 0.3);
+      cursor: pointer;
+    }
+    input[type='range']::-moz-range-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #bae6fd;
+    }
+    input[type='range']::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(12, 74, 110, 0.3);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-kab-bg text-kab-navy font-sans antialiased selection:bg-kab-blueSoft selection:text-kab-blueDeep">
+
+  <!-- ==================== 1. NAVIGASI UTAMA ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-kab-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Identitas Brand & Badge Logo KAB -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none min-w-0">
+          <img
+            id="header-kab-logo"
+            src=""
+            alt="Badge Logo Resmi PT Kalimantan Alam Borneo (KAB)"
+            class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-white border border-kab-line object-contain p-0.5 shadow-2xs"
+          />
+          <div class="leading-tight truncate">
+            <span class="block text-sm sm:text-lg font-extrabold tracking-tight text-kab-navy group-hover:text-kab-blue transition-colors truncate">
+              PT Kalimantan Alam Borneo
+            </span>
+            <span class="block text-[11px] font-medium text-kab-muted truncate">
+              Developer Property / Real Estate
+            </span>
+          </div>
+        </a>
+
+        <!-- Navigasi Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-kab-muted" aria-label="Navigasi Utama">
+          <a href="#katalog" class="hover:text-kab-blue transition-colors">Katalog Unit</a>
+          <a href="#siteplan" class="hover:text-kab-blue transition-colors">Siteplan</a>
+          <a href="#simulasi-kpr" class="hover:text-kab-blue transition-colors">Simulasi KPR</a>
+          <a href="#keunggulan" class="hover:text-kab-blue transition-colors">Keunggulan</a>
+          <a href="#kontak" class="hover:text-kab-blue transition-colors">Kontak</a>
+        </nav>
+
+        <!-- Tombol WhatsApp Header (Hijau) & Menu Mobile -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a
+            href="https://wa.me/6281254853548?text=Halo%20Tim%20Marketing%20PT%20Kalimantan%20Alam%20Borneo%2C%20saya%20ingin%20mendapatkan%20brosur%20dan%20informasi%20North%20Residence%20serta%20tanah%20kavling."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold transition-colors shadow-xs"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.82 11.82 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zm-8.45 18.33h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.9 6.99c0 5.45-4.44 9.89-9.9 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+            </svg>
+            <span>WhatsApp Marketing</span>
+          </a>
+
+          <!-- Tombol Menu Mobile -->
+          <button
+            id="mobile-menu-button"
+            type="button"
+            class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-kab-line bg-white text-kab-navy hover:bg-slate-50 transition-colors"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Buka Menu Navigasi"
+          >
+            <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Mobile -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-kab-line">
+        <div class="flex flex-col space-y-1 text-sm font-medium text-kab-muted">
+          <a href="#katalog" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-kab-blueSoft hover:text-kab-blueDeep transition-colors">Katalog Unit</a>
+          <a href="#siteplan" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-kab-blueSoft hover:text-kab-blueDeep transition-colors">Siteplan</a>
+          <a href="#simulasi-kpr" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-kab-blueSoft hover:text-kab-blueDeep transition-colors">Simulasi KPR</a>
+          <a href="#keunggulan" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-kab-blueSoft hover:text-kab-blueDeep transition-colors">Keunggulan</a>
+          <a href="#kontak" class="mobile-nav-link px-3 py-2.5 rounded-xl hover:bg-kab-blueSoft hover:text-kab-blueDeep transition-colors">Kontak</a>
+          <a
+            href="https://wa.me/6281254853548?text=Halo%20Tim%20Marketing%20PT%20Kalimantan%20Alam%20Borneo%2C%20saya%20ingin%20bertanya%20mengenai%20unit%20dan%20kavling%20tersedia."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold transition-colors"
+          >
+            Hubungi WhatsApp (+62 812-5485-3548)
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO BANNER & 4 LOKASI PROYEK ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-kab-blueSoft/75 via-white to-kab-bg pt-10 pb-16 sm:pt-16 sm:pb-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Kolom Kiri: Konten Utama Hero -->
+          <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-kab-blueSoft text-kab-blueDeep text-xs sm:text-sm font-semibold border border-sky-200">
+              <span class="w-2 h-2 rounded-full bg-kab-blue"></span>
+              PT Kalimantan Alam Borneo • Developer Property / Real Estate
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-[3.2rem] font-extrabold tracking-tight text-kab-navy leading-[1.12]">
+              Hunian Asri &amp; Modern di <span class="text-kab-blue">North Residence</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-kab-muted leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              Dikembangkan oleh <strong>PT Kalimantan Alam Borneo (KAB)</strong> dengan visi menjadi pengembang properti terkemuka dan terpercaya di Kalimantan Timur khususnya Kota Balikpapan, menyediakan hunian dan tanah kavling yang sesuai dengan kebutuhan masyarakat serta prospek kawasan penyangga IKN.
+            </p>
+
+            <!-- Tombol CTA Hero (Tanpa tombol WhatsApp hijau di baris ini) -->
+            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+              <a
+                href="#katalog"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-kab-blue text-white text-sm font-semibold hover:bg-kab-blueDark transition-colors shadow-xs"
+              >
+                Lihat Katalog Unit
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a
+                href="#simulasi-kpr"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white border border-kab-line text-kab-navy text-sm font-semibold hover:border-kab-blue hover:text-kab-blue transition-colors"
+              >
+                Hitung Simulasi KPR
+              </a>
+              <a
+                href="#siteplan"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white border border-kab-line text-kab-navy text-sm font-semibold hover:border-kab-blue hover:text-kab-blue transition-colors"
+              >
+                Siteplan
+              </a>
+            </div>
+
+            <!-- Ringkasan Angka Utama (ROW 8m / 6m tetap 1 baris tanpa break space) -->
+            <div class="pt-5 grid grid-cols-3 gap-2 sm:gap-4 border-t border-kab-line max-w-xl mx-auto lg:mx-0 text-left">
+              <div class="min-w-0">
+                <p class="text-lg sm:text-xl xl:text-2xl font-extrabold text-kab-blueDeep whitespace-nowrap">4 Lokasi</p>
+                <p class="text-xs sm:text-sm text-kab-muted">Balikpapan &amp; IKN</p>
+              </div>
+              <div class="min-w-0">
+                <p class="text-base sm:text-lg xl:text-xl font-extrabold text-kab-blueDeep whitespace-nowrap">ROW&nbsp;8m&nbsp;/&nbsp;6m</p>
+                <p class="text-xs sm:text-sm text-kab-muted">Jalan utama cor</p>
+              </div>
+              <div class="min-w-0">
+                <p class="text-lg sm:text-xl xl:text-2xl font-extrabold text-kab-blueDeep whitespace-nowrap">0% Bunga*</p>
+                <p class="text-xs sm:text-sm text-kab-muted">Khusus tanah kavling</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Visual Banner & Daftar 4 Lokasi Berurutan -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="relative rounded-3xl overflow-hidden bg-slate-200 border border-kab-line shadow-xl aspect-[4/3]">
+              <img
+                id="hero-main-img"
+                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
+                alt="Fasad hunian modern North Residence dengan pencahayaan alami dan halaman hijau"
+                class="w-full h-full object-cover"
+              />
+              <div class="hidden sm:flex items-center justify-between gap-4 absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-kab-line shadow-md">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-kab-blue">North Residence • Type 45/120 &amp; Type 90/120</p>
+                  <p class="text-sm font-bold text-kab-navy">Legalitas SHGB &amp; Bantuan Peningkatan SHM (Cash)</p>
+                </div>
+                <a
+                  href="https://wa.me/6281254853548?text=Halo%20PT%20Kalimantan%20Alam%20Borneo%2C%20saya%20ingin%20tanya%20info%20promo%20dan%20skema%20pembayaran%20North%20Residence."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition-colors shrink-0"
+                >
+                  Tanya Promo
+                </a>
+              </div>
+            </div>
+
+            <!-- Highlight 4 Lokasi Proyek Berurutan (1, 2, 3, 4) -->
+            <div class="bg-white rounded-3xl border border-kab-line p-5 sm:p-6 shadow-xs space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-kab-line">
+                <h2 class="text-sm sm:text-base font-extrabold text-kab-navy">
+                  4 Kawasan Proyek PT Kalimantan Alam Borneo
+                </h2>
+              </div>
+
+              <ol class="space-y-2.5 text-xs sm:text-sm">
+                <li class="p-3 rounded-2xl bg-kab-bg border border-kab-line flex items-start justify-between gap-3">
+                  <div>
+                    <span class="font-bold text-kab-navy">1. Kavling Alam Borneo 1</span>
+                    <p class="text-xs text-kab-muted mt-0.5">Jl. Padat Karya KM 8 RT.68, Kel. Graha Indah, Kec. Balikpapan Utara</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-quick-loc="Kavling Alam Borneo 1"
+                    class="quick-loc-btn shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-kab-line text-[11px] font-bold text-kab-blueDeep hover:border-kab-blue cursor-pointer"
+                  >
+                    Pilih
+                  </button>
+                </li>
+                <!-- <li class="p-3 rounded-2xl bg-kab-blueSoft/50 border border-sky-200 flex items-start justify-between gap-3"> -->
+                <li class="p-3 rounded-2xl bg-kab-bg border border-kab-line flex items-start justify-between gap-3">
+                  <div>
+                    <span class="font-bold text-kab-blueDeep">2. Kavling Borneo 2 (North Residence)</span>
+                    <p class="text-xs text-kab-muted mt-0.5">Jl. Padat Karya KM 8 RT.68, Kel. Graha Indah, Kec. Balikpapan Utara</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-quick-loc="Kavling Borneo 2 (North Residence)"
+                    class="quick-loc-btn shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-sky-300 text-[11px] font-bold text-kab-blueDeep hover:border-kab-blue cursor-pointer"
+                  >
+                    Pilih
+                  </button>
+                </li>
+                <li class="p-3 rounded-2xl bg-kab-bg border border-kab-line flex items-start justify-between gap-3">
+                  <div>
+                    <span class="font-bold text-kab-navy">3. Kavling Alam Borneo 3</span>
+                    <p class="text-xs text-kab-muted mt-0.5">Jl. Tepo KM 10 RT.006, Kel. Karang Joang, Kec. Balikpapan Utara</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-quick-loc="Kavling Alam Borneo 3"
+                    class="quick-loc-btn shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-kab-line text-[11px] font-bold text-kab-blueDeep hover:border-kab-blue cursor-pointer"
+                  >
+                    Pilih
+                  </button>
+                </li>
+                <li class="p-3 rounded-2xl bg-kab-bg border border-kab-line flex items-start justify-between gap-3">
+                  <div>
+                    <span class="font-bold text-kab-navy">4. Kavling Griya Nusantara (IKN)</span>
+                    <p class="text-xs text-kab-muted mt-0.5">Jl. Panjaitan RT.002, Kel. Mentawir, Kec. Sepaku, Kab. Penajam Paser Utara</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-quick-loc="Kavling Griya Nusantara (IKN)"
+                    class="quick-loc-btn shrink-0 px-2.5 py-1.5 rounded-xl bg-white border border-kab-line text-[11px] font-bold text-kab-blueDeep hover:border-kab-blue cursor-pointer"
+                  >
+                    Pilih
+                  </button>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. KATALOG UNIT & KAVLING ==================== -->
+    <section id="katalog" class="py-16 sm:py-24 bg-white border-y border-kab-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="space-y-2">
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-kab-blue">
+              Katalog Properti
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-kab-navy">
+              Pilihan Tipe Hunian &amp; Tanah Kavling
+            </h2>
+            <p class="text-sm sm:text-base text-kab-muted max-w-2xl">
+              Pilih unit dan kavling berdasarkan lokasi proyek, status ketersediaan, kategori &amp; tipe tergabung, maupun kata kunci. Harga yang tercantum adalah harga contoh (estimasi).
+            </p>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold text-kab-blueDeep bg-kab-blueSoft/70 border border-sky-200 rounded-xl px-4 py-2.5 shrink-0">
+            Menampilkan <span id="catalog-count" class="font-extrabold">0</span> pilihan
+          </div>
+        </div>
+
+        <!-- Bar Filter Terpadu -->
+        <div class="bg-kab-bg rounded-3xl border border-kab-line p-4 sm:p-6 mb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <div>
+            <label for="filter-location" class="block text-xs font-bold text-kab-navy mb-1.5">Lokasi Proyek</label>
+            <select
+              id="filter-location"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-kab-line text-sm font-medium text-kab-navy focus:outline-none focus:border-kab-blue"
+            >
+              <option value="Semua">Semua Lokasi</option>
+              <option value="Kavling Alam Borneo 1">Kavling Alam Borneo 1</option>
+              <option value="Kavling Borneo 2 (North Residence)">Kavling Borneo 2 (North Residence)</option>
+              <option value="Kavling Alam Borneo 3">Kavling Alam Borneo 3</option>
+              <option value="Kavling Griya Nusantara (IKN)">Kavling Griya Nusantara (IKN)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-status" class="block text-xs font-bold text-kab-navy mb-1.5">Status Ketersediaan</label>
+            <select
+              id="filter-status"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-kab-line text-sm font-medium text-kab-navy focus:outline-none focus:border-kab-blue"
+            >
+              <option value="Semua">Semua Status</option>
+              <option value="Tersedia">Tersedia</option>
+              <option value="Terlaris / Booking">Terlaris / Booking</option>
+              <option value="Terbatas">Terbatas</option>
+              <option value="Terjual">Terjual</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-category-type" class="block text-xs font-bold text-kab-navy mb-1.5">Kategori &amp; Tipe</label>
+            <select
+              id="filter-category-type"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-kab-line text-sm font-medium text-kab-navy focus:outline-none focus:border-kab-blue"
+            >
+              <option value="Semua">Semua Kategori &amp; Tipe</option>
+              <option value="Rumah — Tipe 45/120">Rumah — Tipe 45/120</option>
+              <option value="Rumah — Tipe 90/120">Rumah — Tipe 90/120</option>
+              <option value="Kavling — Tanah Kavling">Kavling — Tanah Kavling</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-keyword" class="block text-xs font-bold text-kab-navy mb-1.5">Pencarian Kata Kunci</label>
+            <input
+              id="filter-keyword"
+              type="text"
+              placeholder="Cari tipe, luas, atau lokasi..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-kab-line text-sm font-medium text-kab-navy focus:outline-none focus:border-kab-blue"
+            />
+          </div>
+
+          <div class="flex items-end">
+            <button
+              id="reset-filter-btn"
+              type="button"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-kab-line text-sm font-bold text-kab-navy hover:border-kab-blue hover:text-kab-blue transition-colors cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Katalog (Diisi oleh JavaScript) -->
+        <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SITEPLAN INTERAKTIF SVG NORTH RESIDENCE ==================== -->
+    <section id="siteplan" class="py-16 sm:py-24 bg-kab-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+          <div class="space-y-2">
+            <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-kab-blue">
+              Denah Interaktif 18 Blok
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-kab-navy">
+              Siteplan Interaktif North Residence
+            </h2>
+            <p class="text-sm sm:text-base text-kab-muted max-w-2xl">
+              Klik pada blok A1–A8, B1–B4, atau C1–C6 pada denah SVG untuk melihat detail posisi, tipe, luas, harga contoh, atau menyimulasikan KPR blok terpilih.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1.5 bg-white border border-kab-line px-3 py-1.5 rounded-xl text-kab-navy">
+              <span class="w-3 h-3 rounded-xs bg-[#0284c7]"></span> Tersedia
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-white border border-kab-line px-3 py-1.5 rounded-xl text-kab-navy">
+              <span class="w-3 h-3 rounded-xs bg-[#f59e0b]"></span> Booking
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-white border border-kab-line px-3 py-1.5 rounded-xl text-kab-navy">
+              <span class="w-3 h-3 rounded-xs bg-[#94a3b8]"></span> Terjual
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Denah SVG Interaktif 18 Blok -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-kab-line p-5 sm:p-7 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-kab-line text-xs">
+              <span class="font-bold text-kab-blueDeep">Kavling Borneo 2 (North Residence) • Jl. Padat Karya KM 8</span>
+              <span class="text-kab-muted font-medium">Jalan Utama ROW 8m • Jalan Blok ROW 6m</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <svg
+                id="north-siteplan-svg"
+                viewBox="0 0 760 470"
+                class="w-full min-w-[540px] h-auto rounded-2xl border border-sky-200 bg-sky-50/50 select-none"
+                role="img"
+                aria-label="Denah SVG Interaktif 18 Blok North Residence"
+              >
+                <rect x="14" y="14" width="732" height="442" rx="14" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="2" />
+
+                <!-- Jalan Utama ROW 8m -->
+                <rect x="28" y="212" width="704" height="44" rx="6" fill="#0c4a6e" />
+                <line x1="38" y1="234" x2="722" y2="234" stroke="#bae6fd" stroke-width="2" stroke-dasharray="10 8" />
+                <text x="380" y="238" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">
+                  JALAN UTAMA COR ROW 8 METER
+                </text>
+
+                <!-- Jalan Blok ROW 6m -->
+                <rect x="524" y="34" width="36" height="402" rx="6" fill="#0284c7" />
+                <text x="542" y="130" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" transform="rotate(-90 542 130)">
+                  JALAN BLOK ROW 6M
+                </text>
+
+                <text x="42" y="46" fill="#0c4a6e" font-size="11" font-weight="700">ZONA UTARA (A1–A8 &amp; B1–B2)</text>
+                <text x="42" y="280" fill="#0c4a6e" font-size="11" font-weight="700">ZONA SELATAN (C1–C6 &amp; B3–B4)</text>
+
+                <!-- A1 - A4 -->
+                <g id="lot-A1" class="siteplan-lot" data-lot="A1">
+                  <rect x="42" y="56" width="110" height="72" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="97" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">A1</text>
+                  <text x="97" y="106" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Tipe 45/120</text>
+                </g>
+
+                <g id="lot-A2" class="siteplan-lot" data-lot="A2">
+                  <rect x="160" y="56" width="110" height="72" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="215" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">A2</text>
+                  <text x="215" y="106" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Tipe 45/120</text>
+                </g>
+
+                <g id="lot-A3" class="siteplan-lot" data-lot="A3">
+                  <rect x="278" y="56" width="110" height="72" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="333" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">A3</text>
+                  <text x="333" y="106" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Tipe 45/120</text>
+                </g>
+
+                <g id="lot-A4" class="siteplan-lot" data-lot="A4">
+                  <rect x="396" y="56" width="114" height="72" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="453" y="88" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">A4</text>
+                  <text x="453" y="106" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Tipe 90/120</text>
+                </g>
+
+                <!-- B1 -->
+                <g id="lot-B1" class="siteplan-lot" data-lot="B1">
+                  <rect x="574" y="56" width="146" height="68" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="647" y="86" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">B1</text>
+                  <text x="647" y="104" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Kavling 150 m²</text>
+                </g>
+
+                <!-- A5 - A8 -->
+                <g id="lot-A5" class="siteplan-lot" data-lot="A5">
+                  <rect x="42" y="136" width="110" height="66" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="97" y="165" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">A5</text>
+                  <text x="97" y="183" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Tipe 45/120</text>
+                </g>
+
+                <g id="lot-A6" class="siteplan-lot" data-lot="A6">
+                  <rect x="160" y="136" width="110" height="66" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="215" y="165" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">A6</text>
+                  <text x="215" y="183" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Tipe 45/120</text>
+                </g>
+
+                <g id="lot-A7" class="siteplan-lot" data-lot="A7">
+                  <rect x="278" y="136" width="110" height="66" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="333" y="165" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">A7</text>
+                  <text x="333" y="183" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Tipe 90/120</text>
+                </g>
+
+                <g id="lot-A8" class="siteplan-lot" data-lot="A8">
+                  <rect x="396" y="136" width="114" height="66" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="453" y="165" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">A8</text>
+                  <text x="453" y="183" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Kavling 120 m²</text>
+                </g>
+
+                <!-- B2 -->
+                <g id="lot-B2" class="siteplan-lot" data-lot="B2">
+                  <rect x="574" y="132" width="146" height="70" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="647" y="163" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">B2</text>
+                  <text x="647" y="181" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Kavling 140 m²</text>
+                </g>
+
+                <!-- C1 - C4 -->
+                <g id="lot-C1" class="siteplan-lot" data-lot="C1">
+                  <rect x="42" y="290" width="110" height="68" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="97" y="320" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">C1</text>
+                  <text x="97" y="338" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Kavling 120 m²</text>
+                </g>
+
+                <g id="lot-C2" class="siteplan-lot" data-lot="C2">
+                  <rect x="160" y="290" width="110" height="68" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="215" y="320" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">C2</text>
+                  <text x="215" y="338" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Kavling 120 m²</text>
+                </g>
+
+                <g id="lot-C3" class="siteplan-lot" data-lot="C3">
+                  <rect x="278" y="290" width="110" height="68" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="333" y="320" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">C3</text>
+                  <text x="333" y="338" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Tipe 45/120</text>
+                </g>
+
+                <g id="lot-C4" class="siteplan-lot" data-lot="C4">
+                  <rect x="396" y="290" width="114" height="68" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="453" y="320" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">C4</text>
+                  <text x="453" y="338" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Kavling 135 m²</text>
+                </g>
+
+                <!-- B3 -->
+                <g id="lot-B3" class="siteplan-lot" data-lot="B3">
+                  <rect x="574" y="268" width="146" height="90" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="647" y="309" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">B3</text>
+                  <text x="647" y="327" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Kavling Sudut 160 m²</text>
+                </g>
+
+                <!-- C5, C6, B4 -->
+                <g id="lot-C5" class="siteplan-lot" data-lot="C5">
+                  <rect x="42" y="366" width="228" height="66" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="156" y="395" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">C5 (Kavling 240 m²)</text>
+                  <text x="156" y="413" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Kavling Luas Depan</text>
+                </g>
+
+                <g id="lot-C6" class="siteplan-lot" data-lot="C6">
+                  <rect x="278" y="366" width="232" height="66" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="394" y="395" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">C6 (Tipe 90/120)</text>
+                  <text x="394" y="413" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">LB 90 m² / LT 120 m²</text>
+                </g>
+
+                <g id="lot-B4" class="siteplan-lot" data-lot="B4">
+                  <rect x="574" y="366" width="146" height="66" rx="8" stroke="#0c4a6e" stroke-width="2" />
+                  <text x="647" y="395" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">B4</text>
+                  <text x="647" y="413" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="600">Kavling 150 m²</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Panel Informasi Blok Terpilih -->
+          <div id="siteplan-info-panel" class="lg:col-span-5 bg-white rounded-3xl border border-kab-line p-6 sm:p-7 shadow-xs space-y-5">
+            <!-- Diisi dinamis oleh JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SIMULASI KPR & RENCANA PEMBAYARAN ==================== -->
+    <section id="simulasi-kpr" class="py-16 sm:py-24 bg-white border-y border-kab-line">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 sm:mb-12 space-y-2">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-kab-blue">
+            Perencanaan Cicilan &amp; Pembiayaan
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-kab-navy">
+            Simulasi KPR &amp; Rencana Pembayaran
+          </h2>
+          <p class="text-sm sm:text-base text-kab-muted">
+            Pilih preset unit/kavling atau isi harga manual, geser slider DP (0–80%), pilih tenor (1–20 tahun), dan atur suku bunga tahunan (gunakan <strong>0%</strong> untuk skema kavling tanpa bunga).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Form Parameter KPR -->
+          <form id="kpr-form" class="lg:col-span-7 bg-kab-bg rounded-3xl border border-kab-line p-6 sm:p-8 space-y-6">
+            <div>
+              <label for="kpr-unit-select" class="block text-sm font-bold text-kab-navy mb-2">
+                Preset Unit / Kavling (Harga Contoh)
+              </label>
+              <select
+                id="kpr-unit-select"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-kab-line text-sm font-medium text-kab-navy focus:outline-none focus:border-kab-blue"
+              ></select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="kpr-price-input" class="text-sm font-bold text-kab-navy">Harga Properti (Rp)</label>
+                <span id="kpr-price-label" class="text-sm font-bold text-kab-blue">Rp 650.000.000</span>
+              </div>
+              <input
+                id="kpr-price-input"
+                type="number"
+                min="10000000"
+                step="5000000"
+                value="650000000"
+                class="w-full px-4 py-3 rounded-xl bg-white border border-kab-line text-sm font-semibold text-kab-navy focus:outline-none focus:border-kab-blue"
+              />
+              <input
+                id="kpr-price-slider"
+                type="range"
+                min="100000000"
+                max="1500000000"
+                step="5000000"
+                value="650000000"
+                aria-label="Geser Harga Properti"
+                class="w-full mt-3"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="kpr-dp-slider" class="text-sm font-bold text-kab-navy">Uang Muka / DP (%)</label>
+                <span id="kpr-dp-label" class="text-sm font-bold text-kab-blue">15% (Rp 97.500.000)</span>
+              </div>
+              <input
+                id="kpr-dp-slider"
+                type="range"
+                min="0"
+                max="80"
+                step="5"
+                value="15"
+                class="w-full mt-1"
+              />
+              <div class="flex justify-between text-xs text-kab-muted mt-1">
+                <span>0%</span>
+                <span>80%</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="kpr-tenor-select" class="block text-sm font-bold text-kab-navy mb-2">
+                  Tenor / Jangka Waktu (Tahun)
+                </label>
+                <select
+                  id="kpr-tenor-select"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-kab-line text-sm font-semibold text-kab-navy focus:outline-none focus:border-kab-blue"
+                ></select>
+              </div>
+
+              <div>
+                <label for="kpr-rate-input" class="block text-sm font-bold text-kab-navy mb-2">
+                  Suku Bunga Tahunan (% / thn)
+                </label>
+                <input
+                  id="kpr-rate-input"
+                  type="number"
+                  min="0"
+                  max="30"
+                  step="0.01"
+                  value="5.71"
+                  class="w-full px-4 py-3 rounded-xl bg-white border border-kab-line text-sm font-semibold text-kab-navy focus:outline-none focus:border-kab-blue"
+                />
+                <p class="text-[11px] text-kab-muted mt-1">
+                  Gunakan <span class="font-semibold">0</span> untuk skema kavling tanpa bunga.
+                </p>
+              </div>
+            </div>
+          </form>
+
+          <!-- Ringkasan Hasil Simulasi KPR -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-kab-blueDeep to-kab-navy text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-300">
+                Estimasi Angsuran per Bulan
+              </span>
+              <p id="kpr-monthly" class="text-3xl sm:text-4xl font-extrabold text-white mt-1">
+                Rp 0
+              </p>
+              <p id="kpr-summary-note" class="text-xs text-sky-200 mt-1">
+                *Simulasi indikatif berdasarkan harga contoh; suku bunga &amp; cicilan dapat berubah.
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-white/15 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-sky-200">Estimasi DP</span>
+                <span id="kpr-dp-amount" class="font-bold text-white">Rp 0</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-sky-200">Pokok Pinjaman / Plafon</span>
+                <span id="kpr-loan-amount" class="font-bold text-white">Rp 0</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-sky-200">Tenor &amp; Bunga</span>
+                <span id="kpr-meta-info" class="font-bold text-white">15 Tahun • 5.71%/thn</span>
+              </div>
+            </div>
+
+            <a
+              id="kpr-wa-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold transition-colors shadow-xs"
+            >
+              <span>Konsultasi KPR via WhatsApp</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. KEUNGGULAN, SPESIFIKASI TYPE 45/120 & AKSES TERDEKAT ==================== -->
+    <section id="keunggulan" class="py-16 sm:py-24 bg-kab-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="max-w-3xl mx-auto text-center space-y-2">
+          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-kab-blue">
+            Keunggulan North Residence
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-kab-navy">
+            Standar Hunian &amp; Kawasan dari PT Kalimantan Alam Borneo
+          </h2>
+          <p class="text-sm sm:text-base text-kab-muted">
+            Keunggulan legalitas dan skema pembayaran, spesifikasi teknis Rumah Type 45/120, serta waktu tempuh menuju fasilitas terdekat di Balikpapan.
+          </p>
+        </div>
+
+        <!-- Baris 1: 4 Kartu Keunggulan Utama -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-kab-line space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-kab-blueSoft text-kab-blue flex items-center justify-center font-bold">
+              01
+            </div>
+            <h3 class="text-base font-bold text-kab-navy">Legalitas Aman &amp; SHGB / SHM</h3>
+            <p class="text-sm text-kab-muted leading-relaxed">
+              Pembelian tanah kavling dan rumah konsumen terima hingga SHGB, serta dibantu peningkatan ke SHM khusus untuk pembelian rumah CASH.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-kab-line space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-kab-blueSoft text-kab-blue flex items-center justify-center font-bold">
+              02
+            </div>
+            <h3 class="text-base font-bold text-kab-navy">Kavling Tanpa Bunga, Denda &amp; Sita</h3>
+            <p class="text-sm text-kab-muted leading-relaxed">
+              Skema khusus tanpa bunga, tanpa denda, dan tanpa sita berlaku untuk pembelian tanah kavling dari PT Kalimantan Alam Borneo.
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-kab-line space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-kab-blueSoft text-kab-blue flex items-center justify-center font-bold">
+              03
+            </div>
+            <h3 class="text-base font-bold text-kab-navy">Pengembang Lokal Terpercaya</h3>
+            <p class="text-sm text-kab-muted leading-relaxed">
+              Owner PT Kalimantan Alam Borneo adalah anak dari komisaris perumahan lokal Balikpapan (Balikpapan Dua – Kartini Residence, daerah BJBJ, Kota Balikpapan).
+            </p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-kab-line space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-kab-blueSoft text-kab-blue flex items-center justify-center font-bold">
+              04
+            </div>
+            <h3 class="text-base font-bold text-kab-navy">Lokasi Strategis &amp; Potensi IKN</h3>
+            <p class="text-sm text-kab-muted leading-relaxed">
+              Didukung pertumbuhan Kota Balikpapan sebagai kota penyangga utama IKN serta pengembangan kawasan di Mentawir, Sepaku, Penajam Paser Utara.
+            </p>
+          </div>
+        </div>
+
+        <!-- Baris 2: Spesifikasi Rumah Type 45/120 & Fasilitas / Akses Terdekat -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Spesifikasi Rumah Type 45/120 -->
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-kab-line p-6 sm:p-8 shadow-xs space-y-4">
+            <div class="border-b border-kab-line pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-kab-blue">Spesifikasi Teknis</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-kab-navy mt-1">
+                Rumah Type 45/120
+              </h3>
+              <p class="text-xs sm:text-sm font-semibold text-kab-blueDeep mt-1">
+                LB 45 m² • LT 120 m² • 2 Kamar Tidur • 1 Kamar Mandi • 1 Carport
+              </p>
+            </div>
+
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+              <div class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <dt class="text-kab-muted text-xs">Luas Bangunan &amp; Tanah</dt>
+                <dd class="font-bold text-kab-navy mt-0.5">LB 45 m² / LT 120 m² (2 KT, 1 KM, 1 Carport)</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <dt class="text-kab-muted text-xs">Struktur &amp; Pondasi</dt>
+                <dd class="font-bold text-kab-navy mt-0.5">Beton bertulang • Sloof bertulang &amp; cakar ayam</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <dt class="text-kab-muted text-xs">Dinding</dt>
+                <dd class="font-bold text-kab-navy mt-0.5">Bata merah</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <dt class="text-kab-muted text-xs">Lantai</dt>
+                <dd class="font-bold text-kab-navy mt-0.5">Keramik 50×50</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <dt class="text-kab-muted text-xs">Atap</dt>
+                <dd class="font-bold text-kab-navy mt-0.5">Rangka baja ringan &amp; spandek pasir</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <dt class="text-kab-muted text-xs">Plafon</dt>
+                <dd class="font-bold text-kab-navy mt-0.5">Rangka galvalum &amp; gypsum board</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <dt class="text-kab-muted text-xs">Kusen, Pintu &amp; Jendela</dt>
+                <dd class="font-bold text-kab-navy mt-0.5">Kayu ulin</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <dt class="text-kab-muted text-xs">Sanitasi</dt>
+                <dd class="font-bold text-kab-navy mt-0.5">American Standard / setara</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <dt class="text-kab-muted text-xs">Air Bersih</dt>
+                <dd class="font-bold text-kab-navy mt-0.5">PDAM / WTP</dd>
+              </div>
+              <div class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <dt class="text-kab-muted text-xs">Listrik</dt>
+                <dd class="font-bold text-kab-navy mt-0.5">1.300 VA / 2.200 VA (by request)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Fasilitas & Akses Terdekat -->
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-kab-line p-6 sm:p-8 shadow-xs space-y-4">
+            <div class="border-b border-kab-line pb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-kab-blue">Infrastruktur &amp; Akses Terdekat</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-kab-navy mt-1">
+                Waktu Tempuh Fasilitas &amp; Akses
+              </h3>
+              <p class="text-xs sm:text-sm font-semibold text-kab-blueDeep mt-1">
+                Jalan utama ROW 8m cor • Jalan blok ROW 6m
+              </p>
+            </div>
+
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-kab-navy">
+              <li class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <span class="font-extrabold text-kab-blueDeep">5 menit:</span> STT Migas, Politeknik Negeri Balikpapan &amp; Politeknik Ilmu Pelayaran
+              </li>
+              <li class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <span class="font-extrabold text-kab-blueDeep">7 menit:</span> PT HER Sepinggan
+              </li>
+              <li class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <span class="font-extrabold text-kab-blueDeep">8 menit:</span> SMAN 4 Balikpapan Selatan
+              </li>
+              <li class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <span class="font-extrabold text-kab-blueDeep">12 menit:</span> SMAN 5 Balikpapan Selatan
+              </li>
+              <li class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <span class="font-extrabold text-kab-blueDeep">13 menit:</span> Perumahan Grand City
+              </li>
+              <li class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <span class="font-extrabold text-kab-blueDeep">15 menit:</span> RS Kanudjoso &amp; RS Hermina
+              </li>
+              <li class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <span class="font-extrabold text-kab-blueDeep">18 menit:</span> Puskesmas Graha Indah
+              </li>
+              <li class="p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <span class="font-extrabold text-kab-blueDeep">20 menit:</span> Gerbang Tol Bal-Sam KM 13
+              </li>
+              <li class="sm:col-span-2 p-3 rounded-xl bg-kab-bg border border-kab-line">
+                <span class="font-extrabold text-kab-blueDeep">25 menit:</span> Institut Teknologi Kalimantan (ITK)
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 7. FOOTER & KONTAK WHATSAPP ==================== -->
+  <footer id="kontak" class="bg-white border-t border-kab-line pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-kab-line">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <img
+              id="footer-kab-logo"
+              src=""
+              alt="Badge Logo Resmi PT Kalimantan Alam Borneo (KAB)"
+              class="w-12 h-12 shrink-0 rounded-full bg-white border border-kab-line object-contain p-0.5"
+            />
+            <div>
+              <p class="text-lg font-extrabold text-kab-navy">NORTH RESIDENCE</p>
+              <p class="text-xs font-medium text-kab-muted">PT Kalimantan Alam Borneo • Developer Property / Real Estate</p>
+            </div>
+          </div>
+          <p class="text-sm text-kab-muted leading-relaxed max-w-sm">
+            Pengembang kawasan hunian dan tanah kavling dengan komitmen kualitas bangunan, estetika lingkungan, dan pelayanan terpercaya.
+          </p>
+          <a
+            href="https://wa.me/6281254853548?text=Halo%20PT%20Kalimantan%20Alam%20Borneo%2C%20saya%20ingin%20menjadwalkan%20kunjungan%20lokasi%20North%20Residence."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold transition-colors shadow-xs"
+          >
+            Chat WhatsApp: +62 812-5485-3548
+          </a>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="text-sm font-bold text-kab-navy">Menu Halaman</h4>
+          <ul class="space-y-2.5 text-sm text-kab-muted">
+            <li><a href="#katalog" class="hover:text-kab-blue transition-colors">Katalog Unit</a></li>
+            <li><a href="#siteplan" class="hover:text-kab-blue transition-colors">Siteplan</a></li>
+            <li><a href="#simulasi-kpr" class="hover:text-kab-blue transition-colors">Simulasi KPR</a></li>
+            <li><a href="#keunggulan" class="hover:text-kab-blue transition-colors">Keunggulan</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-4 space-y-2.5">
+          <h4 class="text-sm font-bold text-kab-navy">Kantor Pemasaran</h4>
+          <p class="text-sm text-kab-muted leading-relaxed">
+            Jl. Agung Tunggal, Perumahan Wahana Asri 1 Blok W4 No. 10,<br />
+            Kelurahan Damai Baru, Kecamatan Balikpapan Selatan, 76114
+          </p>
+          <p class="text-sm text-kab-muted">
+            Email: <a href="mailto:KALIMANTANALAMBORNEO21@GMAIL.COM" class="font-semibold text-kab-blueDeep hover:underline">KALIMANTANALAMBORNEO21@GMAIL.COM</a>
+          </p>
+          <p class="text-sm font-semibold text-kab-blueDeep">
+            WhatsApp Resmi: +62 812-5485-3548
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-kab-muted">
+        <p>© <span id="footer-year">2026</span> PT Kalimantan Alam Borneo — North Residence. Seluruh hak cipta dilindungi.</p>
+        <p class="font-medium text-kab-blueDeep">Biru &amp; Putih • Hunian Terencana</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. TOMBOL WHATSAPP MENGAMBANG (HIJAU) ==================== -->
+  <a
+    href="https://wa.me/6281254853548?text=Halo%20Marketing%20PT%20Kalimantan%20Alam%20Borneo%2C%20saya%20ingin%20bertanya%20mengenai%20properti."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hubungi Marketing PT Kalimantan Alam Borneo via WhatsApp"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold shadow-lg transition-transform hover:scale-105"
+  >
+    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.82 11.82 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 005.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zm-8.45 18.33h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 012.9 6.99c0 5.45-4.44 9.89-9.9 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+    </svg>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- ==================== 9. SCRIPT INTERAKTIF ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const WA_NUMBER = '6281254853548';
+
+      /**
+       * Membuat badge logo KAB berbentuk lingkaran dengan ring navy (#0C4A6E / #0F2942),
+       * outline Kalimantan hijau (#9ACD32), dan tulisan miring tegas "KAB".
+       */
+      function createKabBadgeDataUrl() {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#0C4A6E" stroke-width="4"/>
+          <path d="M92 34 C98 54, 78 82, 48 88 C24 93, 12 78, 16 56 C20 36, 42 22, 68 20 C48 26, 30 39, 28 56 C26 71, 40 80, 60 76 C78 72, 90 52, 86 35 Z" fill="#0F2942"/>
+          <path d="M58 24 L56 29 L52 27 L51 32 L46 34 L47 40 L40 43 L42 48 L34 51 L31 56 L25 56 L21 63 L20 71 L24 76 L22 81 L28 84 L27 88 L33 90 L33 98 L42 99 L48 97 L53 100 L59 98 L64 101 L69 99 L71 104 L75 103 L76 96 L82 95 L85 89 L90 90 L92 84 L97 82 L99 77 L105 79 L109 77 L106 71 L101 67 L103 59 L99 52 L104 48 L110 49 L114 47 L111 43 L105 43 L105 39 L100 40 L101 35 L96 36 L95 30 L90 32 L89 26 L84 29 L81 25 L77 29 L73 24 L69 29 Z" fill="#9ACD32" stroke="#0F2942" stroke-width="1.5" stroke-linejoin="round"/>
+          <text x="62" y="73" text-anchor="middle" fill="#0F2942" font-family="Inter,Arial,sans-serif" font-size="38" font-weight="900" font-style="italic" letter-spacing="-1.5">KAB</text>
+        </svg>`;
+        return 'data:image/svg+xml,' + encodeURIComponent(svg);
+      }
+
+      /**
+       * Membuat ilustrasi SVG data-URI fallback 4:3 bertema biru & putih.
+       */
+      function createFallbackCardDataUrl(labelText) {
+        const safeLabel = String(labelText || 'NORTH RESIDENCE').slice(0, 34).replace(/[<>&"]/g, '');
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 675">
+          <defs>
+            <linearGradient id="kabBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="675" fill="url(#kabBg)"/>
+          <polygon points="450,145 675,310 615,310 615,515 285,515 285,310 225,310" fill="#ffffff" stroke="#0284c7" stroke-width="8" stroke-linejoin="round"/>
+          <rect x="405" y="385" width="90" height="130" rx="8" fill="#0284c7"/>
+          <rect x="325" y="335" width="56" height="56" rx="8" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="4"/>
+          <rect x="519" y="335" width="56" height="56" rx="8" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="4"/>
+          <text x="450" y="575" text-anchor="middle" fill="#0c4a6e" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="800">${safeLabel}</text>
+        </svg>`;
+        return 'data:image/svg+xml,' + encodeURIComponent(svg);
+      }
+
+      const kabBadgeUrl = createKabBadgeDataUrl();
+      ['header-kab-logo', 'footer-kab-logo'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.src = kabBadgeUrl;
+          el.onerror = function () {
+            this.onerror = null;
+            this.src = kabBadgeUrl;
+          };
+        }
+      });
+
+      const heroImg = document.getElementById('hero-main-img');
+      if (heroImg) {
+        const heroFallback = createFallbackCardDataUrl('NORTH RESIDENCE');
+        heroImg.onerror = function () {
+          this.onerror = null;
+          this.src = heroFallback;
+        };
+      }
+
+      /**
+       * Data Katalog Multi-Lokasi (Urutan 1, 2, 3, 4 konsisten).
+       * Harga di bawah merupakan harga contoh / estimasi indikatif.
+       */
+      const CATALOG_ITEMS = [
+        {
+          id: 'kab1-kav-120',
+          title: 'Kavling Hunian 120 m² • Alam Borneo 1',
+          location: 'Kavling Alam Borneo 1',
+          categoryType: 'Kavling — Tanah Kavling',
+          status: 'Tersedia',
+          price: 175000000,
+          lt: '120 m²',
+          lb: '-',
+          specs: 'Tanpa Bunga, Denda & Sita • Terima SHGB',
+          image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+          summary: 'Lahan kavling di Jl. Padat Karya KM 8 RT.68, Kel. Graha Indah, Kec. Balikpapan Utara dengan skema tanpa bunga, denda & sita.'
+        },
+        {
+          id: 'kab1-kav-160',
+          title: 'Kavling Strategis 160 m² • Alam Borneo 1',
+          location: 'Kavling Alam Borneo 1',
+          categoryType: 'Kavling — Tanah Kavling',
+          status: 'Terbatas',
+          price: 235000000,
+          lt: '160 m²',
+          lb: '-',
+          specs: 'Balikpapan Utara • Terima SHGB',
+          image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80',
+          summary: 'Kavling ukuran lega di Kavling Alam Borneo 1 dengan akses mudah menuju kawasan pendidikan dan fasilitas umum.'
+        },
+        {
+          id: 'nr-45-120',
+          title: 'Rumah Tipe 45/120 • North Residence',
+          location: 'Kavling Borneo 2 (North Residence)',
+          categoryType: 'Rumah — Tipe 45/120',
+          status: 'Tersedia',
+          price: 650000000,
+          lt: '120 m²',
+          lb: '45 m²',
+          specs: '2 KT • 1 KM • 1 Carport • Beton Bertulang & Keramik 50x50',
+          image: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=80',
+          summary: 'Hunian unggulan Type 45/120 di Jl. Padat Karya KM 8 RT.68, Graha Indah, Balikpapan Utara dengan legalitas SHGB & bantuan SHM (Cash).'
+        },
+        {
+          id: 'nr-45-120-booking',
+          title: 'Rumah Tipe 45/120 Blok Depan • North Residence',
+          location: 'Kavling Borneo 2 (North Residence)',
+          categoryType: 'Rumah — Tipe 45/120',
+          status: 'Terlaris / Booking',
+          price: 665000000,
+          lt: '120 m²',
+          lb: '45 m²',
+          specs: '2 KT • 1 KM • 1 Carport • Bata Merah & Kayu Ulin',
+          image: 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=900&q=80',
+          summary: 'Pilihan unit Type 45/120 di Kavling Borneo 2 (North Residence) dengan kualitas material struktur dan finishing terstandar.'
+        },
+        {
+          id: 'nr-90-120',
+          title: 'Rumah Tipe 90/120 • North Residence',
+          location: 'Kavling Borneo 2 (North Residence)',
+          categoryType: 'Rumah — Tipe 90/120',
+          status: 'Tersedia',
+          price: 920000000,
+          lt: '120 m²',
+          lb: '90 m²',
+          specs: 'Hunian Luas • ROW 8m Cor & ROW 6m Blok',
+          image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+          summary: 'Rumah luas Type 90/120 di Kavling Borneo 2 (North Residence) dengan jalan utama cor ROW 8 meter dan jalan blok ROW 6 meter.'
+        },
+        {
+          id: 'nr-kav-120',
+          title: 'Tanah Kavling 120 m² • North Residence',
+          location: 'Kavling Borneo 2 (North Residence)',
+          categoryType: 'Kavling — Tanah Kavling',
+          status: 'Tersedia',
+          price: 185000000,
+          lt: '120 m²',
+          lb: '-',
+          specs: 'Tanpa Bunga, Denda & Sita • Terima SHGB',
+          image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+          summary: 'Tanah kavling di kawasan North Residence dengan legalitas terima SHGB dan skema tanpa bunga, denda, maupun sita.'
+        },
+        {
+          id: 'kab3-kav-135',
+          title: 'Tanah Kavling 135 m² • Alam Borneo 3',
+          location: 'Kavling Alam Borneo 3',
+          categoryType: 'Kavling — Tanah Kavling',
+          status: 'Tersedia',
+          price: 165000000,
+          lt: '135 m²',
+          lb: '-',
+          specs: 'Jl. Tepo KM 10, Karang Joang • Tanpa Bunga/Denda/Sita',
+          image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80',
+          summary: 'Berlokasi di Jl. Tepo KM 10 RT.006, Kel. Karang Joang, Kec. Balikpapan Utara dengan prospek pengembangan kawasan.'
+        },
+        {
+          id: 'ikn-kav-150',
+          title: 'Tanah Kavling 150 m² • Griya Nusantara (IKN)',
+          location: 'Kavling Griya Nusantara (IKN)',
+          categoryType: 'Kavling — Tanah Kavling',
+          status: 'Tersedia',
+          price: 145000000,
+          lt: '150 m²',
+          lb: '-',
+          specs: 'Mentawir, Sepaku, PPU • Potensi Kawasan IKN',
+          image: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=80',
+          summary: 'Berlokasi di Jl. Panjaitan RT.002, Kel. Mentawir, Kec. Sepaku, Kab. Penajam Paser Utara dengan potensi nilai jangka panjang IKN.'
+        },
+        {
+          id: 'kab1-sold-120',
+          title: 'Tanah Kavling Blok Depan 120 m² • Alam Borneo 1',
+          location: 'Kavling Alam Borneo 1',
+          categoryType: 'Kavling — Tanah Kavling',
+          status: 'Terjual',
+          price: 190000000,
+          lt: '120 m²',
+          lb: '-',
+          specs: 'Blok Depan • Status Terjual',
+          image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+          summary: 'Unit kavling pada blok ini telah terjual.'
+        }
+      ];
+
+      /**
+       * Data 18 Blok Siteplan SVG North Residence (A1-A8, B1-B4, C1-C6).
+       * Harga di bawah merupakan harga contoh / estimasi indikatif.
+       */
+      const SITEPLAN_LOTS = {
+        A1: { code: 'Blok A1', type: 'Rumah Tipe 45/120', area: 'LT 120 m² • LB 45 m²', price: 650000000, status: 'Tersedia', notes: 'Unit Tipe 45/120 di zona utara dengan akses jalan blok ROW 6 meter.' },
+        A2: { code: 'Blok A2', type: 'Rumah Tipe 45/120', area: 'LT 120 m² • LB 45 m²', price: 650000000, status: 'Tersedia', notes: 'Struktur beton bertulang, sloof bertulang & cakar ayam, dinding bata merah.' },
+        A3: { code: 'Blok A3', type: 'Rumah Tipe 45/120', area: 'LT 120 m² • LB 45 m²', price: 665000000, status: 'Booking', notes: 'Unit Tipe 45/120 (2 KT, 1 KM, 1 carport) dalam status booking.' },
+        A4: { code: 'Blok A4', type: 'Rumah Tipe 90/120', area: 'LT 120 m² • LB 90 m²', price: 920000000, status: 'Tersedia', notes: 'Unit Tipe 90/120 dengan luas bangunan lega di zona utara.' },
+        A5: { code: 'Blok A5', type: 'Rumah Tipe 45/120', area: 'LT 120 m² • LB 45 m²', price: 655000000, status: 'Tersedia', notes: 'Dekat akses jalan utama cor ROW 8 meter.' },
+        A6: { code: 'Blok A6', type: 'Rumah Tipe 45/120', area: 'LT 120 m² • LB 45 m²', price: 655000000, status: 'Terjual', notes: 'Blok A6 telah terjual.' },
+        A7: { code: 'Blok A7', type: 'Rumah Tipe 90/120', area: 'LT 120 m² • LB 90 m²', price: 925000000, status: 'Tersedia', notes: 'Unit Tipe 90/120 dekat akses jalan utama kawasan.' },
+        A8: { code: 'Blok A8', type: 'Tanah Kavling', area: 'LT 120 m²', price: 185000000, status: 'Tersedia', notes: 'Tanah kavling dengan skema tanpa bunga, tanpa denda, dan tanpa sita.' },
+        B1: { code: 'Blok B1', type: 'Tanah Kavling', area: 'LT 150 m²', price: 225000000, status: 'Tersedia', notes: 'Kavling 150 m² di sisi jalan blok ROW 6 meter.' },
+        B2: { code: 'Blok B2', type: 'Tanah Kavling', area: 'LT 140 m²', price: 210000000, status: 'Booking', notes: 'Kavling 140 m² sedang dalam status booking.' },
+        B3: { code: 'Blok B3', type: 'Tanah Kavling', area: 'LT 160 m²', price: 245000000, status: 'Tersedia', notes: 'Kavling posisi sudut seluas 160 m².' },
+        B4: { code: 'Blok B4', type: 'Tanah Kavling', area: 'LT 150 m²', price: 225000000, status: 'Tersedia', notes: 'Kavling 150 m² di zona selatan.' },
+        C1: { code: 'Blok C1', type: 'Tanah Kavling', area: 'LT 120 m²', price: 185000000, status: 'Tersedia', notes: 'Kavling 120 m² dekat jalan utama cor ROW 8 meter.' },
+        C2: { code: 'Blok C2', type: 'Tanah Kavling', area: 'LT 120 m²', price: 185000000, status: 'Terjual', notes: 'Blok C2 telah terjual.' },
+        C3: { code: 'Blok C3', type: 'Rumah Tipe 45/120', area: 'LT 120 m² • LB 45 m²', price: 650000000, status: 'Tersedia', notes: 'Unit rumah Tipe 45/120 di zona selatan.' },
+        C4: { code: 'Blok C4', type: 'Tanah Kavling', area: 'LT 135 m²', price: 205000000, status: 'Tersedia', notes: 'Kavling seluas 135 m² di zona selatan.' },
+        C5: { code: 'Blok C5', type: 'Tanah Kavling', area: 'LT 240 m²', price: 350000000, status: 'Tersedia', notes: 'Kavling luas 240 m² di area depan zona selatan.' },
+        C6: { code: 'Blok C6', type: 'Rumah Tipe 90/120', area: 'LT 120 m² • LB 90 m²', price: 920000000, status: 'Tersedia', notes: 'Unit rumah Tipe 90/120 di zona selatan.' }
+      };
+
+      function formatRupiah(num) {
+        const safeNum = Number.isFinite(num) ? Math.round(num) : 0;
+        return new Intl.NumberFormat('id-ID', {
+          style: 'currency',
+          currency: 'IDR',
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 0
+        }).format(safeNum);
+      }
+
+      function buildWaLink(msg) {
+        return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(String(msg || ''))}`;
+      }
+
+      function statusBadgeClass(status) {
+        if (status === 'Tersedia') return 'bg-kab-blue text-white';
+        if (status === 'Terlaris / Booking' || status === 'Booking') return 'bg-amber-500 text-white';
+        if (status === 'Terbatas') return 'bg-sky-800 text-white';
+        return 'bg-slate-600 text-white';
+      }
+
+      function lotFillColor(status) {
+        if (status === 'Tersedia') return '#0284c7';
+        if (status === 'Booking') return '#f59e0b';
+        return '#94a3b8';
+      }
+
+      // --- 1. Katalog ---
+      const catalogGrid = document.getElementById('catalog-grid');
+      const catalogCount = document.getElementById('catalog-count');
+      const filterLocation = document.getElementById('filter-location');
+      const filterStatus = document.getElementById('filter-status');
+      const filterCategoryType = document.getElementById('filter-category-type');
+      const filterKeyword = document.getElementById('filter-keyword');
+      const resetFilterBtn = document.getElementById('reset-filter-btn');
+
+      function renderCatalog() {
+        if (!catalogGrid || !catalogCount || !filterLocation || !filterStatus || !filterCategoryType || !filterKeyword) {
+          return;
+        }
+
+        const loc = filterLocation.value;
+        const stat = filterStatus.value;
+        const catType = filterCategoryType.value;
+        const kw = filterKeyword.value.trim().toLowerCase();
+
+        const filtered = CATALOG_ITEMS.filter((item) => {
+          const matchLoc = loc === 'Semua' || item.location === loc;
+          const matchStat = stat === 'Semua' || item.status === stat;
+          const matchCatType = catType === 'Semua' || item.categoryType === catType;
+          const matchKw =
+            !kw ||
+            item.title.toLowerCase().includes(kw) ||
+            item.location.toLowerCase().includes(kw) ||
+            item.categoryType.toLowerCase().includes(kw) ||
+            item.specs.toLowerCase().includes(kw) ||
+            item.summary.toLowerCase().includes(kw);
+          return matchLoc && matchStat && matchCatType && matchKw;
+        });
+
+        catalogCount.textContent = String(filtered.length);
+
+        if (!filtered.length) {
+          catalogGrid.innerHTML = `
+            <div class="col-span-full text-center py-12 bg-kab-bg rounded-3xl border border-dashed border-sky-200">
+              <p class="font-bold text-kab-navy">Tidak ada unit atau kavling yang sesuai dengan filter.</p>
+              <p class="text-xs text-kab-muted mt-1">Klik tombol "Reset" untuk menampilkan semua pilihan.</p>
+            </div>
+          `;
+          return;
+        }
+
+        catalogGrid.innerHTML = filtered
+          .map((item) => {
+            const fallback = createFallbackCardDataUrl(item.title);
+            const waText = `Halo Marketing PT Kalimantan Alam Borneo, saya tertarik dengan *${item.title}* (${item.location}) dengan harga contoh ${formatRupiah(item.price)}. Mohon informasi detailnya.`;
+
+            return `
+              <article class="bg-kab-bg rounded-3xl border border-kab-line overflow-hidden flex flex-col justify-between hover:border-kab-blue/60 hover:shadow-md transition-all">
+                <div>
+                  <div class="relative aspect-[4/3] bg-slate-200 overflow-hidden">
+                    <img
+                      src="${item.image}"
+                      alt="${item.title}"
+                      loading="lazy"
+                      data-fallback="${fallback}"
+                      class="catalog-card-img w-full h-full object-cover"
+                    />
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-kab-blueDeep text-xs font-bold border border-kab-line">
+                      ${item.categoryType}
+                    </span>
+                    <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold ${statusBadgeClass(item.status)}">
+                      ${item.status}
+                    </span>
+                  </div>
+
+                  <div class="p-6 space-y-3">
+                    <div>
+                      <span class="block text-xs font-bold text-kab-blue">${item.location}</span>
+                      <h3 class="text-lg font-bold text-kab-navy mt-0.5">${item.title}</h3>
+                      <p class="text-lg font-extrabold text-kab-blueDeep mt-1">
+                        ${formatRupiah(item.price)}
+                        <span class="text-[11px] font-normal text-kab-muted">(harga contoh)</span>
+                      </p>
+                    </div>
+
+                    <p class="text-sm text-kab-muted leading-relaxed">${item.summary}</p>
+
+                    <div class="grid grid-cols-2 gap-2 pt-2 text-xs text-kab-navy font-medium">
+                      <div class="p-2.5 rounded-xl bg-white border border-kab-line">
+                        <span class="block text-kab-muted text-[11px]">Luas Tanah</span>
+                        ${item.lt}
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-white border border-kab-line">
+                        <span class="block text-kab-muted text-[11px]">Luas Bangunan</span>
+                        ${item.lb}
+                      </div>
+                      <div class="p-2.5 rounded-xl bg-white border border-kab-line col-span-2">
+                        <span class="block text-kab-muted text-[11px]">Spesifikasi</span>
+                        ${item.specs}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="px-6 pb-6 pt-2 flex items-center gap-2.5">
+                  <button
+                    type="button"
+                    data-price="${item.price}"
+                    data-kpr-id="${item.id}"
+                    class="catalog-kpr-btn px-3.5 py-2.5 rounded-xl bg-white border border-kab-line text-xs font-bold text-kab-navy hover:border-kab-blue hover:text-kab-blue transition-colors cursor-pointer"
+                  >
+                    Hitung KPR
+                  </button>
+                  <a
+                    href="${buildWaLink(waText)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-bold transition-colors"
+                  >
+                    Tanya via WhatsApp
+                  </a>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        catalogGrid.querySelectorAll('.catalog-card-img').forEach((img) => {
+          img.addEventListener('error', function () {
+            const fb = img.getAttribute('data-fallback');
+            if (fb && img.src !== fb) {
+              img.src = fb;
+            }
+          });
+        });
+
+        catalogGrid.querySelectorAll('.catalog-kpr-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const itemId = btn.getAttribute('data-kpr-id');
+            const rawPrice = Number(btn.getAttribute('data-price'));
+            if (itemId) {
+              window.simulasikanItemKatalog(itemId, rawPrice);
+            }
+          });
+        });
+      }
+
+      if (filterLocation && filterStatus && filterCategoryType && filterKeyword && resetFilterBtn) {
+        [filterLocation, filterStatus, filterCategoryType].forEach((el) => {
+          el.addEventListener('change', renderCatalog);
+        });
+        filterKeyword.addEventListener('input', renderCatalog);
+        resetFilterBtn.addEventListener('click', () => {
+          filterLocation.value = 'Semua';
+          filterStatus.value = 'Semua';
+          filterCategoryType.value = 'Semua';
+          filterKeyword.value = '';
+          renderCatalog();
+        });
+      }
+
+      document.querySelectorAll('.quick-loc-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetLoc = btn.getAttribute('data-quick-loc');
+          if (targetLoc && filterLocation) {
+            filterLocation.value = targetLoc;
+            renderCatalog();
+            document.getElementById('katalog')?.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // --- 2. Siteplan SVG Interaktif 18 Blok ---
+      let selectedLotKey = 'A1';
+      const siteplanInfoPanel = document.getElementById('siteplan-info-panel');
+
+      function initSiteplanSvg() {
+        Object.entries(SITEPLAN_LOTS).forEach(([key, lot]) => {
+          const g = document.getElementById(`lot-${key}`);
+          if (!g) return;
+          const rect = g.querySelector('rect');
+          if (rect) {
+            rect.setAttribute('fill', lotFillColor(lot.status));
+          }
+          g.addEventListener('click', () => selectSiteplanLot(key));
+        });
+      }
+
+      function selectSiteplanLot(key) {
+        const lot = SITEPLAN_LOTS[key];
+        if (!lot || !siteplanInfoPanel) return;
+        selectedLotKey = key;
+
+        document.querySelectorAll('.siteplan-lot').forEach((el) => {
+          el.classList.toggle('siteplan-lot-active', el.getAttribute('data-lot') === key);
+        });
+
+        const waMsg = `Halo Marketing PT Kalimantan Alam Borneo, saya ingin menanyakan *${lot.code}* (${lot.type}, ${lot.area}) di *Kavling Borneo 2 (North Residence)* dengan harga contoh ${formatRupiah(lot.price)}. Status: ${lot.status}.`;
+
+        siteplanInfoPanel.innerHTML = `
+          <div class="flex items-start justify-between gap-3 pb-4 border-b border-kab-line">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-kab-blue">Detail Blok Terpilih</span>
+              <h3 class="text-2xl font-extrabold text-kab-navy mt-0.5">${lot.code}</h3>
+              <p class="text-xs text-kab-muted mt-0.5">Kavling Borneo 2 (North Residence)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${statusBadgeClass(lot.status)}">
+              ${lot.status}
+            </span>
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3.5 rounded-2xl bg-kab-bg border border-kab-line">
+              <dt class="text-xs text-kab-muted">Tipe / Produk</dt>
+              <dd class="font-bold text-kab-navy mt-0.5">${lot.type}</dd>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-kab-bg border border-kab-line">
+              <dt class="text-xs text-kab-muted">Luas Tanah &amp; Bangunan</dt>
+              <dd class="font-bold text-kab-navy mt-0.5">${lot.area}</dd>
+            </div>
+            <div class="sm:col-span-2 p-4 rounded-2xl bg-kab-blueSoft/60 border border-sky-200">
+              <dt class="text-xs font-semibold text-kab-blueDeep">Harga Contoh / Estimasi</dt>
+              <dd class="text-2xl font-extrabold text-kab-navy mt-0.5">${formatRupiah(lot.price)}</dd>
+            </div>
+          </dl>
+
+          <p class="text-xs sm:text-sm text-kab-muted leading-relaxed bg-kab-bg p-4 rounded-2xl border border-kab-line">
+            ${lot.notes}
+          </p>
+
+          <div class="space-y-2.5 pt-1">
+            <button
+              type="button"
+              id="siteplan-sim-kpr-btn"
+              class="w-full px-4 py-3 rounded-2xl bg-kab-blueSoft hover:bg-sky-200/70 text-kab-blueDeep font-bold text-xs sm:text-sm transition-colors cursor-pointer"
+            >
+              Simulasikan KPR Blok Ini
+            </button>
+            <a
+              href="${buildWaLink(waMsg)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center px-4 py-3 rounded-2xl bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm transition-colors shadow-xs"
+            >
+              Tanyakan Blok Ini via WhatsApp
+            </a>
+          </div>
+        `;
+
+        const simBtn = document.getElementById('siteplan-sim-kpr-btn');
+        if (simBtn) {
+          simBtn.addEventListener('click', () => {
+            window.simulasikanBlokSiteplan(selectedLotKey);
+          });
+        }
+      }
+
+      // --- 3. Simulasi KPR ---
+      const kprUnitSelect = document.getElementById('kpr-unit-select');
+      const kprPriceInput = document.getElementById('kpr-price-input');
+      const kprPriceSlider = document.getElementById('kpr-price-slider');
+      const kprDpSlider = document.getElementById('kpr-dp-slider');
+      const kprTenorSelect = document.getElementById('kpr-tenor-select');
+      const kprRateInput = document.getElementById('kpr-rate-input');
+
+      const kprPriceLabel = document.getElementById('kpr-price-label');
+      const kprDpLabel = document.getElementById('kpr-dp-label');
+      const kprMonthlyEl = document.getElementById('kpr-monthly');
+      const kprSummaryNote = document.getElementById('kpr-summary-note');
+      const kprDpAmountEl = document.getElementById('kpr-dp-amount');
+      const kprLoanAmountEl = document.getElementById('kpr-loan-amount');
+      const kprMetaInfoEl = document.getElementById('kpr-meta-info');
+      const kprWaLink = document.getElementById('kpr-wa-link');
+
+      const TENOR_OPTIONS = [1, 2, 3, 5, 10, 15, 20];
+
+      function syncPriceSlider(val) {
+        if (!kprPriceSlider) return;
+        const clamped = Math.min(1500000000, Math.max(100000000, Number(val) || 100000000));
+        kprPriceSlider.value = String(clamped);
+      }
+
+      function populateTenorSelect() {
+        if (!kprTenorSelect) return;
+        kprTenorSelect.innerHTML = TENOR_OPTIONS.map((yr) => {
+          const selectedAttr = yr === 15 ? ' selected' : '';
+          return `<option value="${yr}"${selectedAttr}>${yr} Tahun (${yr * 12} Bulan)</option>`;
+        }).join('');
+      }
+
+      function populateKprSelect() {
+        if (!kprUnitSelect) return;
+        kprUnitSelect.innerHTML =
+          `<option value="custom">-- Pilih Preset Unit / Kavling (atau isi harga manual) --</option>` +
+          CATALOG_ITEMS.map(
+            (item) => `<option value="${item.id}">${item.title} (${formatRupiah(item.price)})</option>`
+          ).join('');
+      }
+
+      window.simulasikanItemKatalog = function (id, overridePrice) {
+        const item = CATALOG_ITEMS.find((p) => p.id === id);
+        if (!item || !kprUnitSelect || !kprPriceInput || !kprRateInput) return;
+        const targetPrice = Number.isFinite(overridePrice) && overridePrice > 0 ? overridePrice : item.price;
+        kprUnitSelect.value = item.id;
+        kprPriceInput.value = String(targetPrice);
+        syncPriceSlider(targetPrice);
+        if (item.categoryType.toLowerCase().includes('kavling')) {
+          kprRateInput.value = '0';
+        } else if (Number(kprRateInput.value) === 0) {
+          kprRateInput.value = '5.71';
+        }
+        calculateKpr();
+        document.getElementById('simulasi-kpr')?.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      window.simulasikanBlokSiteplan = function (key) {
+        const lot = SITEPLAN_LOTS[key];
+        if (!lot || !kprUnitSelect || !kprPriceInput || !kprRateInput) return;
+        kprUnitSelect.value = 'custom';
+        kprPriceInput.value = String(lot.price);
+        syncPriceSlider(lot.price);
+        if (lot.type.toLowerCase().includes('kavling')) {
+          kprRateInput.value = '0';
+        } else if (Number(kprRateInput.value) === 0) {
+          kprRateInput.value = '5.71';
+        }
+        calculateKpr();
+        document.getElementById('simulasi-kpr')?.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      function calculateKpr() {
+        if (!kprPriceInput || !kprDpSlider || !kprTenorSelect || !kprRateInput) return;
+
+        const price = Math.max(0, Number(kprPriceInput.value) || 0);
+        const dpPct = Math.min(80, Math.max(0, Number(kprDpSlider.value) || 0));
+        const years = Math.min(20, Math.max(1, Number(kprTenorSelect.value) || 15));
+        const annualRate = Math.min(50, Math.max(0, Number(kprRateInput.value) || 0));
+
+        const dpAmount = Math.round((price * dpPct) / 100);
+        const loanAmount = Math.max(0, price - dpAmount);
+        const months = years * 12;
+
+        let monthly = 0;
+        if (loanAmount > 0 && months > 0) {
+          const monthlyRate = annualRate / 100 / 12;
+          if (monthlyRate === 0) {
+            monthly = loanAmount / months;
+          } else {
+            const factor = Math.pow(1 + monthlyRate, months);
+            monthly = factor > 1 ? (loanAmount * (monthlyRate * factor)) / (factor - 1) : loanAmount / months;
+          }
+        }
+
+        if (kprPriceLabel) kprPriceLabel.textContent = formatRupiah(price);
+        if (kprDpLabel) kprDpLabel.textContent = `${dpPct}% (${formatRupiah(dpAmount)})`;
+        if (kprDpAmountEl) kprDpAmountEl.textContent = formatRupiah(dpAmount);
+        if (kprLoanAmountEl) kprLoanAmountEl.textContent = formatRupiah(loanAmount);
+        if (kprMonthlyEl) kprMonthlyEl.textContent = formatRupiah(monthly);
+        if (kprMetaInfoEl) kprMetaInfoEl.textContent = `${years} Tahun • ${annualRate}%/thn`;
+        if (kprSummaryNote) {
+          kprSummaryNote.textContent =
+            annualRate === 0
+              ? `Skema 0% bunga (khusus kavling) • ${months}x cicilan (harga contoh)`
+              : `*Simulasi indikatif berdasarkan harga contoh; suku bunga & cicilan dapat berubah.`;
+        }
+
+        const selectedLabel =
+          kprUnitSelect && kprUnitSelect.value !== 'custom' && kprUnitSelect.selectedIndex >= 0
+            ? kprUnitSelect.options[kprUnitSelect.selectedIndex].text
+            : `Properti (${formatRupiah(price)})`;
+
+        const waMsg =
+          `Halo Marketing PT Kalimantan Alam Borneo, saya ingin konsultasi simulasi KPR / pembayaran:\n` +
+          `• Pilihan: ${selectedLabel}\n` +
+          `• Harga Contoh: ${formatRupiah(price)}\n` +
+          `• DP (${dpPct}%): ${formatRupiah(dpAmount)}\n` +
+          `• Pokok Pinjaman / Plafon: ${formatRupiah(loanAmount)}\n` +
+          `• Tenor: ${years} Tahun (${months} bulan)\n` +
+          `• Bunga Tahunan: ${annualRate}%/tahun\n` +
+          `• Estimasi Cicilan: ${formatRupiah(monthly)}/bulan`;
+
+        if (kprWaLink) {
+          kprWaLink.href = buildWaLink(waMsg);
+        }
+      }
+
+      if (kprUnitSelect && kprPriceInput) {
+        kprUnitSelect.addEventListener('change', () => {
+          const item = CATALOG_ITEMS.find((p) => p.id === kprUnitSelect.value);
+          if (item) {
+            kprPriceInput.value = String(item.price);
+            syncPriceSlider(item.price);
+          }
+          calculateKpr();
+        });
+      }
+
+      if (kprPriceInput && kprPriceSlider) {
+        kprPriceInput.addEventListener('input', () => {
+          syncPriceSlider(kprPriceInput.value);
+          calculateKpr();
+        });
+        kprPriceSlider.addEventListener('input', () => {
+          kprPriceInput.value = String(kprPriceSlider.value);
+          calculateKpr();
+        });
+      }
+
+      [kprDpSlider, kprTenorSelect, kprRateInput].forEach((ctrl) => {
+        if (ctrl) {
+          ctrl.addEventListener('input', calculateKpr);
+          ctrl.addEventListener('change', calculateKpr);
+        }
+      });
+
+      // --- 4. Menu Mobile & Tahun Footer ---
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenuOpen = document.getElementById('icon-menu-open');
+      const iconMenuClose = document.getElementById('icon-menu-close');
+      const footerYearEl = document.getElementById('footer-year');
+
+      if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', isOpen);
+          mobileMenuButton.setAttribute('aria-expanded', String(!isOpen));
+          if (iconMenuOpen && iconMenuClose) {
+            iconMenuOpen.classList.toggle('hidden', !isOpen);
+            iconMenuClose.classList.toggle('hidden', isOpen);
+          }
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuButton.setAttribute('aria-expanded', 'false');
+            if (iconMenuOpen && iconMenuClose) {
+              iconMenuOpen.classList.remove('hidden');
+              iconMenuClose.classList.add('hidden');
+            }
+          });
+        });
+      }
+
+      if (footerYearEl) {
+        footerYearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+      }
+
+      // Inisialisasi seluruh fitur
+      renderCatalog();
+      initSiteplanSvg();
+      selectSiteplanLot(selectedLotKey);
+      populateTenorSelect();
+      populateKprSelect();
+      if (kprUnitSelect && kprPriceInput) {
+        kprUnitSelect.value = 'nr-45-120';
+        const defaultItem = CATALOG_ITEMS.find((p) => p.id === 'nr-45-120');
+        if (defaultItem) {
+          kprPriceInput.value = String(defaultItem.price);
+          syncPriceSlider(defaultItem.price);
+        }
+      }
+      calculateKpr();
+    })();
+  </script>
+</body>
+</html>
